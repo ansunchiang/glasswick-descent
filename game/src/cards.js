@@ -85,7 +85,7 @@ registerCardsFromTable([
   ['resonant_chime|Resonant Chime|cSc1s|bell', 'ec1,w4', 'ec1,w7,r1'], ['double_glint|Double Glint|cAc1e|spear', 'd4x2,r1', 'd6x2,r1'],
   ['quick_flicker|Quick Flicker|cSc0s|bell', 'r2', 'r3'], ['bell_tap|Bell Tap|cAc0e|bell', 'd5', 'd8'],
   ['still_water|Still Water|cSc1s|bell', 'w6,dc1x1', 'w9,dc1x2'], ['ripple_cut|Ripple Cut|cAc1e|blade', 'pp5+2', 'pp7+3'],
-  ['tideshift|Tideshift|cSc1s|bell', 'gl1,r2', 'gl2,r2'], ['humming_spark|Humming Spark|cAc1e|orb', 'd6,gl1', 'd9,gl1'],
+  ['tideshift|Tideshift|cSc1s|bell', 'gl1,r2', 'gl2,r2'], ['humming_spark|Humming Spark|cAc1e|bell', 'd6,gl1', 'd9,gl1'],
   ['echoing_chord|Echoing Chord|cSu1s|bell', 'ec1,r1', 'ec1,r1', { ret: 1, uc: 0 }], ['harmonic_surge|Harmonic Surge|cSu0s|sun', 'gl2', 'gl3', { exh: 1 }],
   ['reverb_strike|Reverb Volley|cAu2e|spear', 'd6x3', 'd8x3'], ['lantern_loop|Lantern Loop|cSu1s|bell', 'rc1,w5', 'rc1,w7', { uc: 0 }],
   ['cadence_ward|Cadence Ward|cSu1s|bell', 'wc3', 'wc4'], ['whisper_step|Whisper Step|cSu0s|bell', 'w5,r1', 'w8,r1'],

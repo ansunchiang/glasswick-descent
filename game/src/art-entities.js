@@ -60,7 +60,7 @@ function renderEnemyEntity(ctx, en, x, y, player, time, targeted) {
   if (en.dead) return;
 
   renderEnemyIntentBadge(ctx, en, ex, Math.max(86, y - (boss ? 105 : 96) * sc - 14), player, time);
-  const by = y + (boss ? 128 : 102);
+  const by = y + (boss ? 142 : 102);
   renderEntityBars(ctx, ex, by, boss ? 224 : 162, en.hp, en.maxHp, en.ward, en.name, boss);
   const pills = [];
   if (en.phase >= 2) pills.push({ lbl: 'PHASE II', col: '#ffae42' });

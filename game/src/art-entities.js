@@ -59,8 +59,8 @@ function renderEnemyEntity(ctx, en, x, y, player, time, targeted) {
   ctx.restore();
   if (en.dead) return;
 
-  renderEnemyIntentBadge(ctx, en, ex, Math.max(92, y - 96 * sc - 14), player, time);
-  const by = y + (boss ? 126 : 102);
+  renderEnemyIntentBadge(ctx, en, ex, Math.max(86, y - (boss ? 105 : 96) * sc - 14), player, time);
+  const by = y + (boss ? 128 : 102);
   renderEntityBars(ctx, ex, by, boss ? 224 : 162, en.hp, en.maxHp, en.ward, en.name, boss);
   const pills = [];
   if (en.phase >= 2) pills.push({ lbl: 'PHASE II', col: '#ffae42' });
@@ -75,31 +75,36 @@ function paintEnemyBody(ctx, en, time) {
   const art = en.art || en.id, pulse = 0.86 + 0.14 * Math.sin(time * 4 + en.bobOffset), D = drawDisc, P = drawPoly;
   if (art === 'lamp_eel' || art === 'abyss_angler') {
     const ab = art === 'abyss_angler', rim = ab ? '#c984ff' : '#64e8f0';
-    P(ctx, [[46, 46], [66, 20], [20, 6], [-10, -48], [-42, -52], [-16, -24]], rim + '36', rim, 1.8);
+    P(ctx, [[46, 46], [68, 18], [22, 4], [-10, -52], [-42, -52], [-16, -24]], rim + '42', rim, 1.8);
+    P(ctx, [[48, 56], [68, 66], [56, 38]], rim + '55', rim, 1.5);
     ctx.strokeStyle = ab ? '#261442' : '#124252'; ctx.lineWidth = 34; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(46, 56); ctx.bezierCurveTo(66, 8, -32, 34, -20, -24); ctx.quadraticCurveTo(-16, -54, -44, -40); ctx.stroke();
     ctx.strokeStyle = rim; ctx.lineWidth = 3; ctx.stroke();
-    [[24, 34], [2, 16], [-18, -6]].forEach(([sx, sy]) => D(ctx, sx, sy, 5 * pulse, ab ? '#d49cff' : '#ffbe55'));
-    ctx.strokeStyle = '#ffcf66'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-36, -48); ctx.quadraticCurveTo(-56, -58, -56, -32); ctx.stroke();
-    D(ctx, -56, -26 + Math.sin(time * 5) * 3, 11 * pulse, '#ffae42'); D(ctx, -32, -41, 5.5, '#fff8c8');
-    P(ctx, [[-48, -34], [-44, -26], [-39, -33]], '#e8fbff');
+    [[34, 42], [18, 26], [-2, 12], [-18, -8]].forEach(([sx, sy]) => D(ctx, sx, sy, 5.5 * pulse, ab ? '#d49cff' : '#ffbe55', '#fff4cc', 1.2));
+    ctx.strokeStyle = '#ffcf66'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-36, -48); ctx.quadraticCurveTo(-58, -60, -56, -32); ctx.stroke();
+    D(ctx, -56, -26 + Math.sin(time * 5) * 3, 18, radGrad(ctx, -56, -26, 2, 18, [0, 'rgba(255,212,102,0.8)', 1, 'rgba(255,150,40,0)']));
+    D(ctx, -56, -26 + Math.sin(time * 5) * 3, 9.5 * pulse, '#ffae42', '#fff4cc', 1.4); D(ctx, -32, -41, 5.5, '#fff8c8');
+    P(ctx, [[-48, -34], [-44, -24], [-39, -33]], '#e8fbff');
   } else if (/brine_knight|drown_warden|lead_golem|pyre_colossus/.test(art)) {
     const hot = art === 'pyre_colossus', rim = hot ? '#ff8b3d' : '#70ecf5';
     ctx.strokeStyle = '#d9a452'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-54, 72); ctx.lineTo(-54, -84); ctx.stroke();
-    P(ctx, [[-54, -86], [-78, -54], [-54, -38]], rim, '#fff', 1.6);
-    P(ctx, [[-48, -30], [-24, -62], [24, -62], [48, -30], [38, 66], [-38, 66]], hot ? '#4d1b12' : '#143b4d', rim, 3);
-    ctx.strokeStyle = 'rgba(210,248,255,0.34)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(0, 64); ctx.moveTo(-40, -10); ctx.lineTo(40, -10); ctx.moveTo(-36, 26); ctx.lineTo(36, 26); ctx.stroke();
-    P(ctx, [[-22, -58], [0, -90], [22, -58], [14, -34], [-14, -34]], '#081a24', rim, 2.8);
+    P(ctx, [[-54, -88], [-80, -52], [-54, -36]], linGrad(ctx, -80, -88, -54, -36, [0, '#e8feff', 1, rim]), '#fff', 1.8);
+    P(ctx, [[-48, -30], [-24, -62], [24, -62], [48, -30], [38, 66], [-38, 66]], linGrad(ctx, -46, -62, 46, 66, [0, hot ? '#6b2516' : '#1b5066', 1, hot ? '#2e0e08' : '#0b222d']), rim, 3);
+    ctx.strokeStyle = 'rgba(210,248,255,0.38)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(0, 64); ctx.moveTo(-40, -10); ctx.lineTo(40, -10); ctx.moveTo(-36, 26); ctx.lineTo(36, 26); ctx.stroke();
+    P(ctx, [[-54, -32], [-34, -46], [-24, -18], [-44, -10]], '#d49a47', '#fff0c4', 1.4);
+    P(ctx, [[54, -32], [34, -46], [24, -18], [44, -10]], '#d49a47', '#fff0c4', 1.4);
+    P(ctx, [[-22, -58], [0, -92], [22, -58], [14, -34], [-14, -34]], '#081a24', rim, 2.8);
     ctx.fillStyle = hot ? '#ffe07d' : '#ffae42'; ctx.fillRect(-13, -57, 26, 6);
-    P(ctx, [[36, -24], [60, -14], [54, 28], [36, 44], [20, 26], [18, -14]], 'rgba(92,224,230,0.24)', '#9cf8ff', 2.4);
+    P(ctx, [[36, -24], [62, -14], [55, 28], [36, 46], [20, 26], [18, -14]], 'rgba(92,224,230,0.3)', '#9cf8ff', 2.4);
   } else if (/tide_chandler|vesper_cantor|mirror_wraith/.test(art)) {
     const vio = art === 'vesper_cantor', rim = vio ? '#cf8eff' : '#edb964';
-    ctx.fillStyle = vio ? '#2c1547' : '#163347'; ctx.strokeStyle = rim; ctx.lineWidth = 2.6;
+    ctx.fillStyle = linGrad(ctx, 0, -78, 0, 74, [0, vio ? '#3a1a5e' : '#1b4259', 1, '#091622']); ctx.strokeStyle = rim; ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.moveTo(0, -78); ctx.quadraticCurveTo(44, -28, 36, 68); ctx.lineTo(12, 52); ctx.lineTo(0, 74); ctx.lineTo(-12, 52); ctx.lineTo(-36, 68); ctx.quadraticCurveTo(-44, -28, 0, -78); ctx.fill(); ctx.stroke();
-    P(ctx, [[-10, -26], [10, -26], [14, 52], [-14, 52]], rim + '2c');
+    P(ctx, [[-10, -26], [10, -26], [14, 52], [-14, 52]], rim + '38', rim + '88', 1.2);
     ctx.fillStyle = '#f5ebd6'; ctx.beginPath(); ctx.ellipse(0, -46, 17, 21, 0, 0, 6.2832); ctx.fill();
+    P(ctx, [[-14, -64], [-8, -80], [-2, -66], [4, -84], [10, -66], [15, -76], [14, -60]], '#f5ebd6', rim, 1.4);
     D(ctx, -6, -48, 3.6, vio ? '#9e45ff' : '#ff842b'); D(ctx, 6, -48, 3.6, vio ? '#9e45ff' : '#ff842b');
-    for (let i = -1; i <= 1; i++) { const fx = i * 36, fy = -58 + Math.sin(time * 4 + i * 1.4) * 5; ctx.fillStyle = '#d49a47'; ctx.fillRect(fx - 3, fy + 4, 6, 14); D(ctx, fx, fy, 6.5 * pulse, vio ? '#dba6ff' : '#ffd261'); }
+    for (let i = -1; i <= 1; i++) { const fx = i * 36, fy = -58 + Math.sin(time * 4 + i * 1.4) * 5; ctx.fillStyle = '#d49a47'; ctx.fillRect(fx - 3, fy + 4, 6, 14); D(ctx, fx, fy, 14, radGrad(ctx, fx, fy, 2, 14, [0, vio ? 'rgba(210,145,255,0.65)' : 'rgba(255,210,96,0.7)', 1, 'rgba(0,0,0,0)'])); D(ctx, fx, fy, 6.5 * pulse, vio ? '#dba6ff' : '#ffd261'); }
   } else if (art === 'boss_lanterner') {
     ctx.fillStyle = '#311d11'; ctx.strokeStyle = '#f2b850'; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(-64, 68); ctx.lineTo(-52, -52); ctx.quadraticCurveTo(0, -96, 52, -52); ctx.lineTo(64, 68); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -115,12 +120,13 @@ function paintEnemyBody(ctx, en, time) {
     });
   } else if (art === 'boss_vesper') {
     ctx.save(); ctx.rotate(time * 0.45);
-    for (let i = 0; i < 8; i++) { ctx.rotate(0.7854); P(ctx, [[0, -84], [12, -42], [0, -28], [-12, -42]], i % 2 ? 'rgba(255,164,66,0.48)' : 'rgba(186,112,255,0.52)', '#f8e0ff', 1.8); }
+    for (let i = 0; i < 8; i++) { ctx.rotate(0.7854); P(ctx, [[0, -88], [13, -42], [0, -28], [-13, -42]], i % 2 ? 'rgba(255,164,66,0.52)' : 'rgba(186,112,255,0.55)', '#f8e0ff', 1.8); }
     ctx.restore();
-    [-1, 1].forEach(s => P(ctx, [[s * 24, -22], [s * 86, -44], [s * 68, 12], [s * 28, 22]], 'rgba(104,44,160,0.45)', '#d69eff', 2.2));
-    P(ctx, [[0, -68], [44, -18], [28, 62], [0, 48], [-28, 62], [-44, -18]], linGrad(ctx, 0, -68, 0, 64, [0, '#622892', 0.5, '#271345', 1, '#120821']), '#ffb84d', 3);
-    P(ctx, [[0, -34], [18, -6], [0, 22], [-18, -6]], '#fff2b8');
-    D(ctx, 0, -6, 7 * pulse, '#ff6b2b'); D(ctx, -11, -46, 4, '#ffe585'); D(ctx, 11, -46, 4, '#ffe585');
+    [-1, 1].forEach(s => P(ctx, [[s * 24, -22], [s * 90, -46], [s * 72, 12], [s * 28, 22]], 'rgba(104,44,160,0.5)', '#d69eff', 2.2));
+    P(ctx, [[-20, -64], [-12, -88], [0, -72], [12, -88], [20, -64]], '#ffb84d', '#fff4cc', 1.8);
+    P(ctx, [[0, -68], [44, -18], [28, 62], [0, 48], [-28, 62], [-44, -18]], linGrad(ctx, 0, -68, 0, 64, [0, '#6e2ea3', 0.5, '#2a144a', 1, '#120821']), '#ffb84d', 3);
+    P(ctx, [[0, -34], [18, -6], [0, 22], [-18, -6]], '#fff2b8', '#ffae42', 1.6);
+    D(ctx, 0, -6, 7.5 * pulse, '#ff6b2b'); D(ctx, -11, -46, 4.5, '#ffe585'); D(ctx, 11, -46, 4.5, '#ffe585');
   } else {
     const rng = createRng('mob-' + art), hot = en.tier === 'elite' || /kiln|soot|censer/.test(art), rim = hot ? '#ffa047' : '#65e8f0', n = art.includes('moth') ? 4 : (art.includes('prism') ? 6 : 8);
     for (let i = 0; i < n; i++) {
@@ -174,10 +180,10 @@ function renderEntityBars(ctx, cx, y, bw, hp, mhp, ward, lbl, boss) {
 
 function renderStatusPills(ctx, cx, y, pills) {
   if (!pills.length) return;
-  ctx.save(); ctx.font = fontOf(14, 1);
+  ctx.save(); ctx.font = fontOf(15, 1);
   const ws = pills.map(p => ctx.measureText(p.lbl).width + 16);
   let x = cx - (ws.reduce((a, b) => a + b, 0) + 6 * (pills.length - 1)) * 0.5;
-  pills.forEach((p, i) => { drawBox(ctx, x, y - 11, ws[i], 22, 8, 'rgba(7,18,26,0.92)', p.col, 1.7); drawText(ctx, p.lbl, x + ws[i] * 0.5, y, fontOf(14, 1), p.col); x += ws[i] + 6; });
+  pills.forEach((p, i) => { drawBox(ctx, x, y - 12, ws[i], 24, 8, 'rgba(6,18,26,0.94)', p.col, 1.9); drawText(ctx, p.lbl, x + ws[i] * 0.5, y, fontOf(15, 1), p.col); x += ws[i] + 6; });
   ctx.restore();
 }
 

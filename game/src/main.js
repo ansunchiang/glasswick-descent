@@ -14,11 +14,11 @@ function createGameApp() {
   getBackdropCanvas('title'); getBackdropCanvas('act' + run.act);
   if (shot === 'cover' || shot === 'battle') {
     app.hoveredHandIdx = 2; const p0 = getEnemySlotPosition(0, 3, run.combat.enemies[0]);
-    spawnFloatingText(app.fx, p0.x, p0.y - 26, '-12', '#ff8e3c', 1, 4); spawnFloatingText(app.fx, 214, 246, '+8 Ward', '#5ce0e6', 0, 4);
-    spawnBurstParticles(app.fx, p0.x, p0.y, '#ff9838', 14);
+    spawnFloatingText(app.fx, p0.x + 28, p0.y - 34, '-12', '#ff9638', 1, 4); spawnFloatingText(app.fx, 214, 214, '+8 Ward', '#70f2ff', 0, 4);
+    spawnBurstParticles(app.fx, p0.x, p0.y, '#ff9838', 16);
   } else if (shot === 'boss') {
-    app.hoveredHandIdx = 1; const bp = getEnemySlotPosition(0, 1, run.combat.enemies[0]);
-    spawnFloatingText(app.fx, bp.x, bp.y - 34, '-34!', '#ffcf54', 1, 4); spawnBurstParticles(app.fx, bp.x, bp.y, '#7df4ff', 18, 1);
+    app.hoveredHandIdx = 2; const bp = getEnemySlotPosition(0, 1, run.combat.enemies[0]);
+    spawnFloatingText(app.fx, bp.x + 92, bp.y - 52, '-34!', '#ffcf54', 1, 4); spawnBurstParticles(app.fx, bp.x, bp.y, '#7df4ff', 20, 1);
   }
   bindInputEvents(app); window.__GW_APP = app; requestAnimationFrame(ts => gameLoop(app, ts)); return app;
 }

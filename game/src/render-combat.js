@@ -1,15 +1,15 @@
 // Battlefield & Top HUD renderer: Route strip, Relics, Glow orb, Piles, Hand, and Tooltips.
 
 function getEnemySlotPosition(i, total, en) {
-  if (total === 1) return { x: 910, y: en && en.tier === 'boss' ? 278 : 298 };
+  if (total === 1) return { x: 910, y: en && en.tier === 'boss' ? 286 : 298 };
   if (total === 2) return { x: i ? 1045 : 780, y: 302 };
   return { x: [648, 882, 1112][i] || 882, y: i === 1 ? 288 : 306 };
 }
 
 function getHandCardLayout(n, i, hov, sel) {
-  const sp = n <= 5 ? 162 : Math.max(96, 770 / n), norm = n > 1 ? (i / (n - 1)) * 2 - 1 : 0;
-  let x = 632 - ((n - 1) * sp) * 0.5 + i * sp, y = 678 + Math.abs(norm) * 14, rot = norm * 0.055, scale = 1;
-  if (i === hov || i === sel) { y = 636; rot = 0; scale = 1.15; } else if (hov >= 0) x += i < hov ? -24 : 24;
+  const sp = n <= 5 ? 178 : Math.max(98, 825 / n), norm = n > 1 ? (i / (n - 1)) * 2 - 1 : 0;
+  let x = 626 - ((n - 1) * sp) * 0.5 + i * sp, y = 678 + Math.abs(norm) * 13, rot = norm * 0.042, scale = 1;
+  if (i === hov || i === sel) { y = 634; rot = 0; scale = 1.15; } else if (hov >= 0) x += i < hov ? -18 : 18;
   return { x, y, rot, scale };
 }
 
@@ -74,11 +74,11 @@ function renderCombatScene(ctx, app) {
   const tg = ctx.createLinearGradient(0, 520, 0, 800); tg.addColorStop(0, 'rgba(4,13,19,0)'); tg.addColorStop(0.35, 'rgba(4,13,19,0.72)'); tg.addColorStop(1, 'rgba(3,10,15,0.95)');
   ctx.fillStyle = tg; ctx.fillRect(0, 520, 1280, 280);
 
-  renderGlowCounterOrb(ctx, 84, 616, c.player.glow, c.player.maxGlow, time);
-  renderPileStackBadge(ctx, app, 84, 738, 'DRAW', c.piles.draw.length, '#5ce0e6', 'open_draw');
-  renderEndTurnButton(ctx, app, 1184, 616, c.phase === 'player' && !c.outcome);
-  renderPileStackBadge(ctx, app, 1196, 738, 'DISCARD', c.piles.discard.length, '#e8a85c', 'open_discard');
-  if (c.piles.exhaust.length) drawHudButton(ctx, app, 1084, 672, 168, 30, `ASH PILE: ${c.piles.exhaust.length}`, 'open_exhaust', '#c88cff');
+  renderGlowCounterOrb(ctx, 74, 616, c.player.glow, c.player.maxGlow, time);
+  renderPileStackBadge(ctx, app, 74, 738, 'DRAW', c.piles.draw.length, '#5ce0e6', 'open_draw');
+  renderEndTurnButton(ctx, app, 1192, 616, c.phase === 'player' && !c.outcome);
+  renderPileStackBadge(ctx, app, 1198, 738, 'DISCARD', c.piles.discard.length, '#e8a85c', 'open_discard');
+  if (c.piles.exhaust.length) drawHudButton(ctx, app, 1118, 672, 146, 30, `ASH PILE: ${c.piles.exhaust.length}`, 'open_exhaust', '#c88cff');
 
   const hand = c.piles.hand, tgt = hovE >= 0 ? c.enemies[hovE] : null, ord = [];
   for (let i = 0; i < hand.length; i++) if (i !== app.hoveredHandIdx && i !== app.selectedCardIdx && i !== app.dragCardIdx) ord.push(i);

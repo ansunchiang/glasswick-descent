@@ -23,9 +23,9 @@ registerEnemies([
   ['lamp_eel|Lamp-Eel|n|1', [28, 34], 1, [A(9, 'Coil Bite'), S(6, 'dimmed', 1, 'Murk Flash'), A(11, 'Glass Snap')]],
   ['silt_urchin|Silt Urchin|n|1', [24, 30], 0.92, [B(8, 2, 'Spine Shell'), M(4, 2, 'Spine Volley'), A(10, 'Salt Spike')]],
   ['glass_moth|Glass Moth|n|1', [26, 32], 0.95, [X('damp_ash', 1, 6, 'Ash Dust'), A(8, 'Wing Slash'), M(5, 2, 'Flutter Cut')]],
-  ['brineglass_knight|Brineglass Knight|n|1|brine_knight', [42, 48], 1.12, [W(7, 8, 'Pane Thrust'), M(6, 2, 'Twin Halberd'), B(10, 2, 'Salt Oath')]],
-  ['tide_chandler|Tide-Chandler|n|1', [36, 42], 1.05, [X('brine_mire', 1, 5, 'Tallow Hex'), A(11, 'Wick Swing'), S(7, 'brittle', 1, 'Cold Wax')]],
-  ['driftwood_husk|Driftwood Husk|n|1|drift_husk', [46, 54], 1.1, [C(8, 0, 'Creak & Gather'), A(16, 'Hull Slam'), S(8, 'dimmed', 1, 'Barnacle Scrape')]],
+  ['brineglass_knight|Brineglass Knight|n|1|brine_knight', [38, 44], 1.12, [W(7, 7, 'Pane Thrust'), M(5, 2, 'Twin Halberd'), B(9, 2, 'Salt Oath')]],
+  ['tide_chandler|Tide-Chandler|n|1', [32, 38], 1.05, [X('brine_mire', 1, 5, 'Tallow Hex'), A(10, 'Wick Swing'), S(7, 'brittle', 1, 'Cold Wax')]],
+  ['driftwood_husk|Driftwood Husk|n|1|drift_husk', [42, 48], 1.1, [C(8, 0, 'Creak & Gather'), A(15, 'Hull Slam'), S(8, 'dimmed', 1, 'Barnacle Scrape')]],
   // Act II Normal (5)
   ['belfry_wisp|Belfry Wisp|n|2', [38, 46], 0.96, [S(9, 'brittle', 2, 'Chime Sear'), M(6, 2, 'Spark Dance'), X('soot_veil', 1, 8, 'Veil Mist')]],
   ['cracked_censer|Cracked Censer|n|2', [52, 60], 1.08, [W(10, 10, 'Chain Swing'), X('damp_ash', 2, 0, 'Cinder Cloud'), A(16, 'Brazier Drop')]],
@@ -44,15 +44,15 @@ registerEnemies([
   ['belfry_ringer|Belfry Bell-Ringer|e|2|bell_ringer', [108, 118], 1.28, [X('choir_echo', 2, 12, 'Toll of Glass'), A(19, 'Clapper Smash'), M(7, 3, 'Peal Barrage'), B(16, 3, 'Iron Resonance')]],
   ['pyreglass_colossus|Pyreglass Colossus|e|3|pyre_colossus', [134, 146], 1.34, [C(18, 2, 'Stoke Crucible'), A(28, 'Slag Hammer'), M(9, 3, 'Glass Shrapnel'), W(16, 16, 'Kiln Bastion')]],
   // Multi-Phase Act Bosses (3)
-  ['brass_lanterner|The Brass Lanterner|b|1|boss_lanterner', [118, 118], 1.42, [U('wick_mote', 10, 'Kindle Wicks'), S(13, 'brittle', 2, 'Oil Flood'), A(18, 'Lantern Slam'), B(14, 2, 'Brass Shutter')], [M(9, 2, 'Furnace Flail'), X('brine_mire', 2, 12, 'Boiling Tallow'), A(22, 'Shattering Beacon')]],
-  ['hollow_choir|The Hollow Choir|b|2|boss_choir', [164, 164], 1.46, [X('choir_echo', 2, 14, 'Sunken Canticle'), M(7, 3, 'Threefold Verse'), S(15, 'dimmed', 2, 'Dampening Hymn'), C(18, 3, 'Draw Breath'), A(25, 'Glass Crescendo')], [M(9, 3, 'Shattered Aria'), X('soot_veil', 2, 16, 'Requiem Mist'), A(27, 'Final Resonance')]],
-  ['vesper_sovereign|Vesper, Shard-Sovereign|b|3|boss_vesper', [216, 216], 1.5, [B(22, 3, 'Eclipse Mirror'), M(8, 3, 'Refracted Crown'), S(18, 'brittle', 2, 'Brittle Decree'), X('brine_mire', 2, 14, 'Violet Flood')], [C(20, 3, 'Beacon Eclipse'), M(10, 3, 'Prism Tempest'), A(31, 'Sovereign Fracture')]],
+  ['brass_lanterner|The Brass Lanterner|b|1|boss_lanterner', [102, 102], 1.42, [U('wick_mote', 8, 'Kindle Wicks'), S(10, 'brittle', 1, 'Oil Flood'), A(15, 'Lantern Slam'), B(12, 2, 'Brass Shutter')], [M(8, 2, 'Furnace Flail'), X('brine_mire', 1, 10, 'Boiling Tallow'), A(18, 'Shattering Beacon')]],
+  ['hollow_choir|The Hollow Choir|b|2|boss_choir', [152, 152], 1.46, [X('choir_echo', 2, 12, 'Sunken Canticle'), M(6, 3, 'Threefold Verse'), S(13, 'dimmed', 2, 'Dampening Hymn'), C(16, 2, 'Draw Breath'), A(22, 'Glass Crescendo')], [M(8, 3, 'Shattered Aria'), X('soot_veil', 2, 14, 'Requiem Mist'), A(24, 'Final Resonance')]],
+  ['vesper_sovereign|Vesper, Shard-Sovereign|b|3|boss_vesper', [198, 198], 1.5, [B(18, 2, 'Eclipse Mirror'), M(7, 3, 'Refracted Crown'), S(16, 'brittle', 2, 'Brittle Decree'), X('brine_mire', 2, 12, 'Violet Flood')], [C(18, 2, 'Beacon Eclipse'), M(9, 3, 'Prism Tempest'), A(27, 'Sovereign Fracture')]],
   // Summoned Minion
-  ['wick_mote|Wick-Mote|m|1', [16, 20], 0.78, [A(6, 'Spark Peck'), X('damp_ash', 1, 0, 'Flicker Ash')]],
+  ['wick_mote|Wick-Mote|m|1', [14, 18], 0.78, [A(5, 'Spark Peck'), X('damp_ash', 1, 0, 'Flicker Ash')]],
 ]);
 
 var GW_ENCOUNTERS = {
-  1: { easy: [['lamp_eel', 'silt_urchin'], ['glass_moth', 'lamp_eel'], ['driftwood_husk']], normal: [['brineglass_knight', 'lamp_eel'], ['tide_chandler', 'silt_urchin'], ['lamp_eel', 'brineglass_knight', 'tide_chandler'], ['glass_moth', 'driftwood_husk']], elite: [['gilded_nautilus'], ['threefold_prism']], boss: [['brass_lanterner']] },
+  1: { easy: [['lamp_eel', 'silt_urchin'], ['glass_moth', 'lamp_eel'], ['driftwood_husk']], normal: [['brineglass_knight', 'lamp_eel'], ['tide_chandler', 'silt_urchin'], ['lamp_eel', 'glass_moth', 'tide_chandler'], ['glass_moth', 'driftwood_husk']], elite: [['gilded_nautilus'], ['threefold_prism']], boss: [['brass_lanterner']] },
   2: { easy: [['belfry_wisp', 'soot_hound'], ['cracked_censer', 'belfry_wisp']], normal: [['mirror_wraith', 'soot_hound'], ['lead_golem', 'belfry_wisp'], ['cracked_censer', 'mirror_wraith'], ['soot_hound', 'soot_hound', 'belfry_wisp']], elite: [['belfry_ringer'], ['threefold_prism', 'belfry_wisp']], boss: [['hollow_choir']] },
   3: { easy: [['refraction_twin', 'refraction_twin'], ['abyssal_angler', 'vesper_cantor']], normal: [['kiln_stalker', 'vesper_cantor'], ['drowned_warden', 'refraction_twin'], ['abyssal_angler', 'kiln_stalker']], elite: [['pyreglass_colossus']], boss: [['vesper_sovereign']] },
 };

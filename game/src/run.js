@@ -142,11 +142,13 @@ function loadRunFromStorage() {
 function clearSavedRun() { try { if (typeof localStorage !== 'undefined') localStorage.removeItem(GW_CONFIG.SAVE_KEY); } catch {} }
 
 function advanceShotMapPath(map, steps) {
-  let n = map.grid[0][1] || map.grid[0][0];
+  // Find a path from row 0 that lands on a branching node (2 glowing next choices) so Map shows clear route choice!
+  let start = map.grid[0].find(n0 => n0.next.some(id1 => { const n1 = getMapNode(map, id1); return n1 && n1.next.some(id2 => { const n2 = getMapNode(map, id2); return n2 && n2.next.length >= 2; }); })) || map.grid[0][0];
+  let n = start;
   for (let i = 0; i < steps && n; i++) {
     n.visited = true; map.currentNodeId = n.id;
-    const br = n.next.map(id => getMapNode(map, id)).find(x => x && x.next.length >= 2);
-    n = (i === steps - 2 && br) ? br : (n.next.length ? getMapNode(map, n.next[0]) : null);
+    const br = n.next.map(id => getMapNode(map, id)).find(x => x && (i === steps - 2 ? x.next.length >= 2 : x.next.some(id2 => (getMapNode(map, id2) || { next: [] }).next.length >= 2)));
+    n = br || (n.next.length ? getMapNode(map, n.next[0]) : null);
   }
 }
 
@@ -173,7 +175,7 @@ function buildShotScenario(mode, seedParam) {
     Object.assign(run, { act: 2, hp: 56, maxHp: 78, gold: 215, relics: ['brass_wick', 'sea_glass_lens', 'cinder_phial', 'hollow_fork'], screen: 'shop' });
     run.shop = generateShopInventory(run, createRng('shop-7'));
   } else if (mode === 'boss') {
-    Object.assign(run, { act: 3, hp: 64, maxHp: 84, gold: 186, floorsCleared: 22, relics: ['brass_wick', 'cinder_phial', 'drowned_rosary', 'kiln_tongs', 'frostglass_crown', 'beacon_core'], map: generateActMap(3, seed), deck: mk('cataclysm_wick+,prismatic_nova+,furnace_burst+,obsidian_mirror,echoing_chord+,cinder_volley+,shatter_barrage+,kiln_heart+,aegis_spire+,tinder_spark+,glass_tap+,reverb_strike,smelting_vow,beacon_pulse,alchemist_salve') });
+    Object.assign(run, { act: 3, hp: 64, maxHp: 84, gold: 186, floorsCleared: 22, relics: ['brass_wick', 'cinder_phial', 'drowned_rosary', 'kiln_tongs', 'frostglass_crown', 'beacon_core'], map: generateActMap(3, seed), deck: mk('cataclysm_wick+,furnace_burst+,prismatic_nova+,obsidian_mirror,echoing_chord+,cinder_volley+,shatter_barrage+,kiln_heart+,aegis_spire+,tinder_spark+,glass_tap+,reverb_strike,smelting_vow,beacon_pulse,alchemist_salve') });
     run.map.currentNodeId = run.map.bossId;
     const c = createCombatState(run, ['vesper_sovereign'], 'boss', 'boss-3');
     c.turn = 5; Object.assign(c.player, { glow: 3, maxGlow: 4, ward: 24, shards: 4, echo: 1, stoked: 4, blaze: 3 });

@@ -143,18 +143,18 @@ function renderCard(ctx, card, cx, cy, sc, opts) {
   ctx.restore();
 
   drawBox(ctx, L + 1.5, T + 1.5, W - 3, H - 3, 11, 0, o.selected ? '#fff0a8' : rRim, o.selected || o.hovered ? 3.5 : 2.4);
-  drawBox(ctx, L + 33, T + 9, W - 41, 27, 6, 'rgba(6,16,23,0.86)');
+  drawBox(ctx, L + 33, T + 9, W - 41, 27, 6, 'rgba(6,16,23,0.88)');
   ctx.fillStyle = def.upgraded ? GW_CONFIG.PALETTE.upgradeGreen : '#fff4de'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  drawFittedText(ctx, def.name, L + 33 + (W - 41) * 0.5, T + 23, W - 49, 17, 'bold');
+  drawFittedText(ctx, def.name, L + 33 + (W - 41) * 0.5, T + 23, W - 47, 18, 'bold');
 
-  paintCardIllustration(ctx, def, L + 12, T + 40, W - 24, 80);
-  drawBox(ctx, L + 12, T + 40, W - 24, 80, 6, 0, pal.rim + 'aa', 1.6);
+  paintCardIllustration(ctx, def, L + 12, T + 40, W - 24, 76);
+  drawBox(ctx, L + 12, T + 40, W - 24, 76, 6, 0, pal.rim + 'bb', 1.6);
 
-  drawBox(ctx, -62, T + 112, 124, 20, 9, '#091822', rRim, 1.3);
-  ctx.fillStyle = rRim; drawFittedText(ctx, `${def.family.toUpperCase()} · ${def.type.toUpperCase()}`, 0, T + 122, 114, 12, 'bold', 'system-ui, sans-serif');
+  drawBox(ctx, -64, T + 109, 128, 21, 9, '#091822', rRim, 1.4);
+  ctx.fillStyle = rRim; drawFittedText(ctx, `${def.family.toUpperCase()} · ${def.type.toUpperCase()}`, 0, T + 120, 118, 13, 'bold', 'system-ui, sans-serif');
 
-  drawBox(ctx, L + 10, T + 136, W - 20, H - 146, 7, 'rgba(5,14,20,0.9)', 'rgba(255,240,205,0.14)', 1);
-  drawWrappedText(ctx, describeCardEffects(card, o.combat || null, o.targetEnemy || null), 0, T + 142, W - 28, H - 158, 16, 19, '#f5ecd8', 'center');
+  drawBox(ctx, L + 9, T + 134, W - 18, H - 143, 7, 'rgba(5,14,20,0.92)', 'rgba(255,240,205,0.16)', 1);
+  drawWrappedText(ctx, describeCardEffects(card, o.combat || null, o.targetEnemy || null), 0, T + 139, W - 24, H - 152, 18, 21, '#f7efdc', 'center');
 
   // Cost Orb (explicitly reset textBaseline='middle' so digit sits dead center!)
   const ox = L + 12, oy = T + 14;

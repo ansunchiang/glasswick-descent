@@ -44,15 +44,16 @@ function renderMapScreen(ctx, app) {
     const m = getMapNode(map, nid); if (!m) continue;
     const nxt = n.id === map.currentNodeId && reach.indexOf(m.id) !== -1, done = n.visited && m.visited;
     ctx.save(); ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.quadraticCurveTo((n.x + m.x) * 0.5, (n.y + m.y) * 0.5, m.x, m.y);
-    ctx.strokeStyle = nxt ? '#ffcf5c' : (done ? '#5ce0e6' : 'rgba(110,175,195,0.34)'); ctx.lineWidth = nxt ? 4.2 : (done ? 3.2 : 2.2);
-    if (!nxt && !done) ctx.setLineDash([7, 7]);
+    ctx.strokeStyle = nxt ? '#ffcf5c' : (done ? '#5ce0e6' : 'rgba(145,215,232,0.54)'); ctx.lineWidth = nxt ? 4.8 : (done ? 3.8 : 2.6);
+    if (!nxt && !done) ctx.setLineDash([8, 6]);
     ctx.stroke(); ctx.restore();
   }
 
   for (const n of map.nodes) {
-    const isR = reach.indexOf(n.id) !== -1, isC = n.id === map.currentNodeId, isB = n.type === 'boss', r = isB ? 34 : 23;
+    const isR = reach.indexOf(n.id) !== -1, isC = n.id === map.currentNodeId, isB = n.type === 'boss', r = isB ? 36 : 24;
     const hov = isR && Math.hypot(app.mx - n.x, app.my - n.y) <= r + 8, col = getNodeTypeColor(n.type);
-    if (isR) { const p = 1 + Math.sin(t * 5) * 0.14; D(ctx, n.x, n.y, (r + 19) * p, radGrad(ctx, n.x, n.y, r * 0.4, (r + 19) * p, [0, 'rgba(255,196,78,0.68)', 1, 'rgba(255,170,50,0)'])); }
+    if (isB) D(ctx, n.x, n.y, 58, radGrad(ctx, n.x, n.y, 12, 58, [0, 'rgba(255,90,90,0.42)', 1, 'rgba(255,90,90,0)']));
+    if (isR) { const p = 1 + Math.sin(t * 5) * 0.14; D(ctx, n.x, n.y, (r + 22) * p, radGrad(ctx, n.x, n.y, r * 0.4, (r + 22) * p, [0, 'rgba(255,204,84,0.82)', 1, 'rgba(255,170,50,0)'])); }
     D(ctx, n.x, n.y, hov ? r + 4 : r, isC ? '#1e5060' : (isR ? '#143342' : (n.visited ? '#0b222c' : '#08161f')), isR ? '#ffe082' : (isC ? '#5ce0e6' : (n.visited ? '#489ba8' : col + '77')), isR || isC || isB ? 3.2 : 2);
     drawMapNodeIcon(ctx, n.type, n.x, n.y, isB ? 17 : 12, isR || isC || isB ? col : (n.visited ? '#6cc7d4' : col + 'aa'));
     if (n.visited && !isC) T(ctx, '✓', n.x + r - 4, n.y - r + 5, F(16, 1), '#6ef29b');

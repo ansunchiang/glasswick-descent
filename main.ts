@@ -12,15 +12,88 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+/**
+ * Non-throwing preflight scan over game/index.html references and the game/ tree before copying.
+ * Reports any missing, external, or out-of-root asset/script reference so issues surface immediately.
+ */
+function preflight(repoRoot: string): void {
+  const gameRoot = resolve(join(repoRoot, 'game'));
+  const indexPath = join(gameRoot, 'index.html');
+  if (!existsSync(indexPath)) {
+    console.warn('preflight: game/index.html not found');
+    return;
+  }
+  const html = readFileSync(indexPath, 'utf8');
+  const refPattern = /<(script|link|img|source|audio|video|iframe)\b[^>]*?\b(src|href)\s*=\s*["']([^"']+)["']/gi;
+  let issues = 0;
+  for (const match of html.matchAll(refPattern)) {
+    const rawRef = match[3] ?? '';
+    if (!rawRef || rawRef.startsWith('data:') || rawRef.startsWith('#')) continue;
+    if (/^(https?:)?\/\//i.test(rawRef) || (/^[a-z][a-z0-9+.-]*:/i.test(rawRef) && !/^data:/i.test(rawRef))) {
+      console.warn(`preflight: external reference in index.html -> ${rawRef}`);
+      issues++;
+      continue;
+    }
+    const cleanRef = rawRef.split(/[?#]/)[0] ?? '';
+    const target = cleanRef.startsWith('/')
+      ? resolve(join(gameRoot, cleanRef))
+      : resolve(join(dirname(indexPath), cleanRef));
+    const normalized = normalize(target);
+    if (!normalized.startsWith(gameRoot)) {
+      console.warn(`preflight: reference escapes game/ -> ${rawRef}`);
+      issues++;
+    } else if (!existsSync(normalized) || !lstatSync(normalized).isFile()) {
+      console.warn(`preflight: missing referenced file -> ${rawRef}`);
+      issues++;
+    }
+  }
+  if (issues === 0) {
+    console.log('preflight: index.html references verified inside game/');
+  }
+
+  // Deterministic inventory report: file count, authored source bytes vs 163,840 cap, screenshot sizes
+  const sourceExt = /\.(html|js|mjs|css|json|glsl|vert|frag|wgsl)$/i;
+  let fileCount = 0;
+  let dirCount = 0;
+  let authoredBytes = 0;
+  const stack = [gameRoot];
+  while (stack.length > 0) {
+    const cur = stack.pop()!;
+    for (const ent of readdirSync(cur, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      const full = join(cur, ent.name);
+      const st = lstatSync(full);
+      if (st.isDirectory()) {
+        dirCount++;
+        stack.push(full);
+      } else if (st.isFile()) {
+        fileCount++;
+        const rel = full.slice(gameRoot.length + 1);
+        const vendored = /(^|\/)vendor\//.test(rel) || /\.min\.(js|mjs|css)$/i.test(ent.name);
+        if (!vendored && sourceExt.test(ent.name)) authoredBytes += st.size;
+      }
+    }
+  }
+  console.log(`preflight: game/ has ${fileCount} files, ${dirCount} dirs; authored source ${authoredBytes} / 163840 bytes`);
+
+  const shotsRoot = resolve(join(repoRoot, 'screenshots'));
+  if (existsSync(shotsRoot)) {
+    const shots = readdirSync(shotsRoot).filter((n) => !n.startsWith('.')).sort();
+    const summary = shots.map((n) => `${n} (${lstatSync(join(shotsRoot, n)).size} B)`).join(', ');
+    console.log(`preflight: screenshots (${shots.length}): ${summary || 'none'}`);
+  }
+}
+
+preflight(here);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
